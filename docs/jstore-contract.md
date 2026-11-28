@@ -66,6 +66,7 @@ JaecooApp tự thực thi, không tin vào jstore:
 - **Package được bảo vệ**: `com.example.jaecooapp`, `com.example.jstore`. `setHidden` trả `false` và `uninstall` trả `status 2` cho chúng. Nếu không, người lái ẩn hoặc gỡ jstore thì mất cả tab Kho ứng dụng mà không còn công tắc để hiện lại. `listApps` vẫn trả jstore với `protected = true`.
 - **Không cài JaecooApp qua jstore**: `install("com.example.jaecooapp", …)` bị từ chối (`status 2`). JaecooApp tự cập nhật bằng OTA.
 - **App đồng hành** (`com.example.jaecooassistant`, `com.example.jaecoovoice`, `com.example.jstore`): `install` kiểm chứng chỉ ký của APK gốc trùng với JaecooApp. Cài xong JaecooAssistant hoặc JaecooVoice, JaecooApp chạy `AssistantSetup.ensure()`.
+- **Bản cũ khác khóa ký**: với app không được bảo vệ và không phải app đồng hành, nếu bản đang cài ký bằng khóa khác APK mới (không cùng dòng khóa, kể cả lineage), JaecooApp gỡ bản cũ trước rồi mới cài (dữ liệu app cũ mất). Có Device Owner thì gỡ im lặng; không có thì mở hộp thoại gỡ của hệ thống và trả `status 2` để người lái cài lại sau khi gỡ.
 - **sha256**: jstore kiểm `sha256` trong `apps.json` trước khi gọi `install`. JaecooApp không kiểm lại hash.
 
 ## `IJstoreUpdates` (jstore phục vụ)
