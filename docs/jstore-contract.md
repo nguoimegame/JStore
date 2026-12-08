@@ -112,7 +112,7 @@ oneway interface IJstoreStoreUiCallback {
 
 `hostConfig`: `language` (String), `night_mode` (boolean), `screen_height_dp` (int; từ 1024 trở lên là màn cao), `server_urls` (ArrayList de String, theo thứ tự thử), `initial_section` (String, tùy chọn).
 
-- `onStartActivity`: JaecooApp chỉ khởi chạy intent có component thuộc `com.example.jstore`, launch intent (`ACTION_MAIN` + `CATEGORY_LAUNCHER`) của app đã cài, `Settings.ACTION_SYNC_SETTINGS`, hoặc `ShellActivity` của JaecooApp với extra `tab=system`. Còn lại bỏ qua; cờ `FLAG_GRANT_*` bị gỡ trước khi mở.
+- `onStartActivity`: JaecooApp chỉ khởi chạy intent có component thuộc `com.example.jstore`, launch intent (`ACTION_MAIN` + `CATEGORY_LAUNCHER` hoặc `CATEGORY_INFO`, như `getLaunchIntentForPackage` trả) của app đã cài, `Settings.ACTION_SYNC_SETTINGS`, hoặc `ShellActivity` của JaecooApp với extra `tab=system`. Còn lại bỏ qua; cờ `FLAG_GRANT_*` bị gỡ trước khi mở.
 - `onRequestPhoneUpload`: JaecooApp mở hộp thoại cài APK từ điện thoại (máy chủ HTTP nằm ở JaecooApp).
 - `onRequestJstoreUpdate`: JaecooApp gỡ màn nhúng, hiện tiến trình, cài bản jstore mới từ GitHub Release rồi gắn lại.
 - `onShowToast`: JaecooApp hiện thông báo thay jstore.
