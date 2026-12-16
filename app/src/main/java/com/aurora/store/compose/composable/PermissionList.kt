@@ -39,6 +39,8 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.Permission
 import com.aurora.store.data.model.PermissionType
 import com.aurora.store.data.providers.PermissionProvider.Companion.isGranted
+import com.aurora.store.jstore.JstoreLog
+import com.aurora.store.jstore.openSettingsScreen
 import com.aurora.store.util.PackageUtil
 import kotlin.random.Random
 
@@ -90,7 +92,17 @@ fun PermissionList(
         onResult = {
             when (permissionRequested) {
                 PermissionType.STORAGE_MANAGER -> {
-                    intentLauncher.launch(intentMap[PermissionType.STORAGE_MANAGER]!!)
+                    // jstore: this callback is outside requestPermission's try, and head units
+                    // have no all-files access screen
+                    openSettingsScreen(
+                        launch = {
+                            intentLauncher.launch(intentMap[PermissionType.STORAGE_MANAGER]!!)
+                        },
+                        onMissing = {
+                            JstoreLog.w(TAG, "No all-files access screen on this ROM", it)
+                            onResult()
+                        }
+                    )
                 }
 
                 else -> onResult()
